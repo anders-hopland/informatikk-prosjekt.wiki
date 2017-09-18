@@ -1,6 +1,12 @@
 For å kjøre server:
-I Pycharm: Trykk på kjør
-/n I terminalen (unix, windows brukere må skaffe seg git bash): cd til mysite og kjør python3 manage.py runserver
 
-For å gå inn på siden:
-Åpne 127.0.0.1:8000 i nettleseren
+Sørg for å ha installert django og python 3.5
+
+1. Åpne terminalen (Git bash for windows) i prosjektmappen
+2. Naviger til `/mysite`   (bruk `cd <path>`, dvs. `cd mysite` fra prosjektmappen)
+3. Skriv python3 manage.py runserver
+
+Hvis alt gikk bra kan du åpne følgende i nettsiden for å få opp nettsiden:
+
+`127.0.0.1:8000`
+`localhost:8000`
