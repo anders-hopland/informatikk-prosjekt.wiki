@@ -8,3 +8,4 @@ Det du nå ønsker å gjøre er å lage lokale brancher til disse i git og koble
 `for remote in `git branch -r `; do git branch --track $remote; done` <br> <br>
 
 Hvis du nå skriver `git branch` så skal du få opp alle de *lokale* branchene.
+
