@@ -3,6 +3,9 @@ Først og fremst kom deg til repository-mappen først.
 **For sikkerhetsskyld skriv:** <br>
 `git fetch` (denne skal hente de fleste), hvis ikke: `git fetch --all`
 <br><br>
+Skriv `git branch` for å få en oversikt over **lokale** brancher<br>
+Skriv `git branch --all` for å få en oversikt over både **lokale** og **remote** brancher.
+<br> <br>
 Det som skjer er at du henter alle brancher fra `remote` (fra github) slik at du har dem i din **git** på pcen.
 Det du nå ønsker å gjøre er å lage lokale brancher til disse i git og koble de opp mot dem som er på github slik at du kan jobbe med dem.
 <br><br>
