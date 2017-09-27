@@ -1,4 +1,3 @@
-# Kommandoer for git terminal<br><br>
 
 `git status` <br>
 Gir deg oversikt over hva som ligger på git vs. lokalt på pcen din. Hvilken branch du er på og generell status for branchen du er i. <br>**MERK!** Ikke mist kontrollen over hvilken branch du befinner deg i fordi det vil bare gi deg problemer senere. Både for mac og linux skal det finnes en liten kodesnutt som legger til branch i terminal prompten. For windows skal dette være innebygd i git bash.
