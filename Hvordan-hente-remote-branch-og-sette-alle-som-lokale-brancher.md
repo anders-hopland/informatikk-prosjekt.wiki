@@ -9,5 +9,5 @@ Det du nå ønsker å gjøre er å lage lokale brancher til disse i git og koble
 *Kopier denne og lim inn*     (Ctrl + insert for å lime inn i terminal) <br>
 ```for remote in `git branch -r `; do git branch --track $remote; done``` <br> <br>
 
-Hvis du nå skriver `git branch` så skal du få opp alle de *lokale* branchene.
+Hvis du nå skriver `git branch` så skal du få opp alle de **lokale** branchene.
 
