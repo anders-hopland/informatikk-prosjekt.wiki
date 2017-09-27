@@ -7,7 +7,7 @@ Gir deg oversikt over hva som ligger på git vs. lokalt på pcen din. Hvilken br
 Hvis du har endret en fil eller filer på branchen din som du ønsker å legge til **git** så bruker du denne kommandoen. Punktum: "`.`", betyr alle filer som er endret. <br> **MERK!** vær forsiktig med å bruke denne da du i noen tilfeller legger til filer som ikke har noe med branchen din å gjøre. Javascript og backend hører ikke hjemme i en css branch feks.
 <br><br>
 `git reset --hard` <br>
-Gir deg oversikt over hva som ligger på git vs. lokalt på pcen din. Hvilken branch du er på og generell status for branchen du er i.
+Hvis du har lagt til filer eller endret på filer som du ikke ønsker å ta med i commiten likevel etter å skrevet `git add <file>` så kan du skrive `git reset`. Noen ganger har du ikke administrator rettigheter og må derfor *tvinge* en reset. Grunnen til dette er at du kan miste alle endringer som du har gjort på den branchen. I utgangspunktet vil bare git reset fjerne de lokale endringene fra git og ikke lokalt fra pcen. Deretter kan du bare bruke `git add <file>` til å legge til de filene du ville ha med på nytt.
 <br><br>
 `git commit -m <message title>` <br>
 Git commit innebærer at du nå har endret noen filer (som er lagt til med `git add <file>`) og vil committe endringene. Tegnet "`-m`" betyr at du i samme slengen legger på en **tittel på maks 85 tegn** på commitmeldingen slik at når du ser commiten på github så kan du senere legge til en beskrivelse. Teksten skrives i mellom ``` "" ``` og skal i *presens* fortelle hva commiten i seg selv gjør, ikke hva du som person har gjort.
