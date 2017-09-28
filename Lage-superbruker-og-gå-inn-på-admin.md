@@ -1,0 +1,2 @@
+- For å lage en superbruker skriv `python3 manage.py createsuperuser`
+- For å logge inn på admin siden må du ha en superbruker. Gå inn på `http://127.0.0.1:8000/admin/` og logg inn
