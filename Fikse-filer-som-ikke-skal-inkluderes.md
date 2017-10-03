@@ -1,0 +1,1 @@
+Hvis dere har en fil som feks. `db.sqlite3` eller `.idea` osv. så bør dere fjerne disse fra **git-en** deres.
