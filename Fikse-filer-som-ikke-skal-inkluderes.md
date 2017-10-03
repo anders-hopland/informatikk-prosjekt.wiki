@@ -1,3 +1,5 @@
+Hvis det forekommer filer som er `modified, deleted, added` når dere kjører `git status` som dere ønsker å fjerne kan dere gjøre slik:
+
 Hvis dere har en fil som feks. `db.sqlite3` eller `.idea` osv. så bør dere fjerne disse fra **git-en** deres.
 <br><br>
 Kommando for å fjerne en fil fra **GIT** (altså ikke github eller lokale endringer).<br>
