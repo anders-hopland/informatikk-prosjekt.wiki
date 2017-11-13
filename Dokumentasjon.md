@@ -58,6 +58,19 @@ Under ligger det et bilde av et ER diagram av databasen. Tabeller som ikke er ne
 
 ![](https://i.imgur.com/CjwiN96.png)
 
+**Generell info om Django Models**
+I Django models har en flere ulike datatyper, for eksempel vil `models.CharField(max_length=255)` være ekvivalent med SQls `VARCHAR(255)`. I django har du også flere attributter du kan endre for å forandre hvordan modellene blir presentert i admin siden. 
+```python
+def __str__(self):
+        return self.user.username
+```
+Denne koden vil eksempelvis bestemme hva en attributt av denne klassen vil hete i django admin siden.
+```python
+class Meta:
+        verbose_name = 'Extend user'
+        verbose_name_plural = 'Extend users'
+```
+I metaklassen til en modell bestemmer du det som ikke er en del av attributtene til modellen. Her kan eksempelvis sortering bli bestemt. `verbose_name` og `verbose_name_plural` bestemmer entalls og flertallsformen modellen skal skrives på i admin siden
 **Extend user**
 Extend user er en utvidelse av django sin innebygde User klasse for autentisering. Denne er laget for å kunne gi hver bruker en rolle.
 ```python
@@ -193,4 +206,6 @@ class Band_Info(models.Model):
         verbose_name = 'Band Info'
         verbose_name_plural = 'Band Information'
 ```
+
+
 
