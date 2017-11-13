@@ -1,12 +1,12 @@
 # Dokumentasjon Green Week
 
-# Oversikt
+## Oversikt
 -  Helhetlig oversikt over programmet
 -	Sette opp utviklingsmiljø
 -	How-to på de mest avanserte delene
 -	Oversikt over databasen
 
-# Helhetlig oversikt
+## Helhetlig oversikt
 Programmet er skrevet i python3 med rammeverket django. Django er et gratis open source rammeverk skrevet i python. Django ble lansert i 2005 og med 12 års fartstid er det godt etablert med mye god dokumentasjon og et stort felleskap. 
 Django baserer seg på MVC arkitekturen. Det består av en ORM(Object Relational Mapper) som fungerer som model. Django ORM fungerer som en mellommann mellom data modeller som du definerer i django og en relasjonsdatabase. Django views behandler http request og fungerer som et View. Django urls er Kontrolleren og knytter urls opp mot views som igjen returnerer en http request med en nettside. Django urls bruker regular expressions på å matche urls. 
 
@@ -14,7 +14,7 @@ Django inkluderer også mye ferdigskrevet funksjonalitet som gjør utviklingsjob
 
 For å få mest mulig ut av dokumentasjonen forventes det at du har kjennskap til både python og django. Det forventes også kjennskap til html, css og flexbox til css. Det vil i hovedsak bli gått igjennom python kode da html-en og css-en for det meste er selvforklarende.
 
-# Hvordan sette opp utviklingsmiljø
+## Hvordan sette opp utviklingsmiljø
 For å sette opp utviklingsmiljø starter en med å clone git repoet
 - Om du bruker ssh cloner du repoet ved å kopiere følgene inn i terminalen 
 ```shell
@@ -42,7 +42,7 @@ For å kjøre serveren og se at alt funker skriver du:
 
 Om du lurer på noe angående hvordan prosjektet er satt opp, sjekk ut prosjektets wiki sider, der ligger det mye oppdatert informasjon. 
 
-#Oversikt over databasen
+##Oversikt over databasen
 SqLite3 brukes som database. SqLite3 er en fullstendig SQL database. SqLite3 trenger ikke en egen server prosess. Den leser istedenfor til og fra binære filer direkte på disk. SqLite er cross plattform og samme fil fungerer både på 32 bits og 64 bits systemer. For å utføre spørringer mot databasen brukes Django ORM(Object Relational Mapper) som omgjør NoSQL spørringer til SQL. Dette gjør det lett å lage kompliserte spørringer, og du slipper å tenke på mellomtabeller i mange til mange forhold da django RM tar hånd om det for deg.
 Databasen består av følgende tabeller. Mellomtabeller i mange til mange forhold er ikke tatt med da de blir definert av django når databasen bygges. 
 
@@ -59,6 +59,7 @@ Under ligger det et bilde av et ER diagram av databasen. Tabeller som ikke er ne
 ![](https://i.imgur.com/CjwiN96.png)
 
 **Extend user**
+Extend user er en utvidelse av django sin innebygde User klasse for autentisering. Denne er laget for å kunne gi hver bruker en rolle.
 ```python
 class Extend_user(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
@@ -73,6 +74,7 @@ class Extend_user(models.Model):
 ```
 
 **Rigging**
+Rigging er en amnge til mange relasjon mellom tilbud og konsert, som også inneholder tidspunktet som riggingen foregår på.
 ```python
 class Rigging(models.Model):
     person = models.ManyToManyField(User)
@@ -89,6 +91,7 @@ class Rigging(models.Model):
 ```
 
 **Behov**
+Behov er alle de behov som et band måtte ha. Choices er de forskjellige behovstypene et band kan ha, og inneholder instrumenter, lyd, lys og andre.
 ```python
 class Behov(models.Model):
     type = models.CharField(max_length=250, choices=NEED_CHOICES)
@@ -99,6 +102,7 @@ class Behov(models.Model):
 ```
 
 **Artist**
+Artist er en tabell som lagrer info om en gitt artist. Artist må ha et unikt navn. `slug` er hvilken url som skal vises for artisten, og blir autogenerert etter en ny modell instans blir laget. Vi ser at save metoden blir overstyrt og kaller på create_slug som lager en slug ved å bytte om mellomrom med bindestreker i artistnavnet, før save blir kalt på.
 ```python
 class Artist(models.Model):
     navn = models.CharField(max_length=250, unique=True)
