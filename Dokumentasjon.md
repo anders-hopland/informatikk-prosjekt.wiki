@@ -92,6 +92,49 @@ I Django views kan en velge om en vil skrive klassebaserte views eller funksjons
 ## Oversikt over databasen
 SqLite3 brukes som database. SqLite3 er en fullstendig SQL database. SqLite3 trenger ikke en egen server prosess. Den leser istedenfor til og fra binære filer direkte på disk. SqLite er cross plattform og samme fil fungerer både på 32 bits og 64 bits systemer. For å utføre spørringer mot databasen brukes Django ORM(Object Relational Mapper) som omgjør NoSQL spørringer til SQL. Dette gjør det lett å lage kompliserte spørringer, og du slipper å tenke på mellomtabeller i mange til mange forhold da django RM tar hånd om det for deg.
 Databasen består av følgende tabeller. Mellomtabeller i mange til mange forhold er ikke tatt med da de blir definert av django når databasen bygges. 
+```python
+from django.http import HttpResponse
+import datetime
+
+def return_dato(request):
+   dato = datetime.datetime.now
+   html = '<html><head><title>Dato</title></head><body><p>Datoen er: 'dato'</p></body></html>'
+   return HttpResponse(html)
+´´´
+Her blir det returnert et simpel html side med dagens dato på. Viewsene i dette programmet er større og mer komplekse enn som så. Under vises et eksempel av godkjenn tilbud manager sitt view.
+```python
+def godkjenn_tilbud_manager(request, tilbud_id):
+    user = request.user
+    if not request.user.is_authenticated():
+        return render(request, 'registration/login.html', {})
+
+    rolle = user.profile.role
+    if rolle == 'manager':
+
+        tilbud = Tilbud.objects.get(id=tilbud_id)
+        form = GodkjennTilbudManagerForm(instance=tilbud)
+
+        if request.method == 'POST':
+            form = GodkjennTilbudManagerForm(request.POST, instance=tilbud)
+            if form.is_valid():
+                form.save()
+                cd = form.cleaned_data
+                #Accepted offer
+                if cd['godkjent_av_manager'] == True:
+                    Consert.objects.create(artist=tilbud.artist,
+                                           tidspunkt=tilbud.tidspunkt,
+                                           sceneNavn=tilbud.scene_navn,
+                                           inntekter=tilbud.pris)
+
+                return redirect('tilbud_liste_manager')
+
+        return render(request, 'app/godkjenn_tilbud_manager.html', {'tilbud': tilbud,
+                                                                    'form': form,
+                                                                    'rolle': rolle
+                                                                    })
+    else:
+        return redirect('dashboard')
+```
 
  - Extend User
  - Rigging
