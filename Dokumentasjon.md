@@ -85,6 +85,8 @@ class Meta:
 ```
 I metaklassen til en modell bestemmer du det som ikke er en del av attributtene til modellen. Her kan eksempelvis sortering bli bestemt. `verbose_name` og `verbose_name_plural` bestemmer entalls og flertallsformen modellen skal skrives på i admin siden
 
+**Django views**
+I Django views kan en velge om en vil skrive klassebaserte views eller funksjonsbaserte views. I dette prosjektet har det blitt brukt funksjonsbaserte views. I funksjonsbaserte views blir hvert view skrevet som en funksjon, uten mulighet for arv. Et funksjonsbasert view må alltid ta inn request som første parameter, men kan også ta inn flere parametre. 
 
 
 ## Oversikt over databasen
