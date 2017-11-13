@@ -87,20 +87,11 @@ I metaklassen til en modell bestemmer du det som ikke er en del av attributtene 
 
 **Django views**
 I Django views kan en velge om en vil skrive klassebaserte views eller funksjonsbaserte views. I dette prosjektet har det blitt brukt funksjonsbaserte views. I funksjonsbaserte views blir hvert view skrevet som en funksjon, uten mulighet for arv. Et funksjonsbasert view må alltid ta inn request som første parameter, men kan også ta inn flere parametre. 
-
-
-## Oversikt over databasen
-SqLite3 brukes som database. SqLite3 er en fullstendig SQL database. SqLite3 trenger ikke en egen server prosess. Den leser istedenfor til og fra binære filer direkte på disk. SqLite er cross plattform og samme fil fungerer både på 32 bits og 64 bits systemer. For å utføre spørringer mot databasen brukes Django ORM(Object Relational Mapper) som omgjør NoSQL spørringer til SQL. Dette gjør det lett å lage kompliserte spørringer, og du slipper å tenke på mellomtabeller i mange til mange forhold da django RM tar hånd om det for deg.
-Databasen består av følgende tabeller. Mellomtabeller i mange til mange forhold er ikke tatt med da de blir definert av django når databasen bygges. 
-```python
-from django.http import HttpResponse
-import datetime
-
 def return_dato(request):
    dato = datetime.datetime.now
    html = '<html><head><title>Dato</title></head><body><p>Datoen er: 'dato'</p></body></html>'
    return HttpResponse(html)
-´´´
+```
 Her blir det returnert et simpel html side med dagens dato på. Viewsene i dette programmet er større og mer komplekse enn som så. Under vises et eksempel av godkjenn tilbud manager sitt view.
 ```python
 def godkjenn_tilbud_manager(request, tilbud_id):
@@ -135,6 +126,66 @@ def godkjenn_tilbud_manager(request, tilbud_id):
     else:
         return redirect('dashboard')
 ```
+
+For å gå igjennom denne komplekse funksjonen steg for steg så startes det med å hente ut innlogget bruker. Om bruker ikke er innlogget, redirect til loginside
+```python
+user = request.user
+if not request.user.is_authenticated():
+    return render(request, 'registration/login.html', {})
+```
+Deretter blir det sjekket at brukeren har riktig, rolle, dvs at brukeren har lov til å se hva som er på siden. Hvis ikke, redirect til dashbord
+```python
+user = request.user
+rolle = user.profile.role
+if rolle == 'manager':
+    ...
+else:
+    return redirect('dashboard')
+```
+
+Etter at det har blitt fastslått at brukeren er logget inn og har de riktige tillatelsene, begynner vi å lage en respons. I dette tilfellet har vi fått inn tilbud_id som et argument, og kan med dette hente ut dette tilbudet fra databasen og lage en form av det.
+```python
+tilbud = Tilbud.objects.get(id=tilbud_id)
+form = GodkjennTilbudManagerForm(instance=tilbud)
+```
+Etter dette venter vi på respons fra brukeren fra fomren, det vil da komme en `POST request`. Dette sjekkes ved:
+```python
+if request.method == 'POST':
+    ...
+```
+Når vi har mottatt en `POST request` må vi behandle den. I dette tilfellet med en form henter vi først ut data fra formen og sjekker at den er gyldig, hvis ikke returnerer vi siden uten å bry oss om formen. Her har django noen ferdigbygde metoder for oss siden vi bruker django forms
+```python
+form = GodkjennTilbudManagerForm(request.POST, instance=tilbud)
+if form.is_valid():
+    ...
+    return ...
+return render(request, 'app/godkjenn_tilbud_manager.html', {'tilbud': tilbud,
+                                                            'form': form,
+                                                            'rolle': rolle
+                                                            })
+```
+Nå som vi har fastslått at formen er gyldig, lagrer vi formen og henter ut dataen. Deretter bruker vi denne dataen til å lage en ny instans av konsert tabellen i databasen.
+```python
+form.save()
+cd = form.cleaned_data
+#Accepted offer
+if cd['godkjent_av_manager'] == True:
+    Consert.objects.create(artist=tilbud.artist,
+                      tidspunkt=tilbud.tidspunkt,
+                      sceneNavn=tilbud.scene_navn,
+                      inntekter=tilbud.pris)
+```
+Til slutt må vi redirecte til en ny side, i og med at brukeren nå har sendt inn svar på formen
+```python
+return redirect('tilbud_liste_manager')
+```
+
+## Oversikt over databasen
+SqLite3 brukes som database. SqLite3 er en fullstendig SQL database. SqLite3 trenger ikke en egen server prosess. Den leser istedenfor til og fra binære filer direkte på disk. SqLite er cross plattform og samme fil fungerer både på 32 bits og 64 bits systemer. For å utføre spørringer mot databasen brukes Django ORM(Object Relational Mapper) som omgjør NoSQL spørringer til SQL. Dette gjør det lett å lage kompliserte spørringer, og du slipper å tenke på mellomtabeller i mange til mange forhold da django RM tar hånd om det for deg.
+Databasen består av følgende tabeller. Mellomtabeller i mange til mange forhold er ikke tatt med da de blir definert av django når databasen bygges. 
+```python
+from django.http import HttpResponse
+import datetime
 
  - Extend User
  - Rigging
