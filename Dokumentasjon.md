@@ -57,3 +57,133 @@ Databasen består av følgende tabeller. Mellomtabeller i mange til mange forhol
 Under ligger det et bilde av et ER diagram av databasen. Tabeller som ikke er nevnt over er laget av Django, og du som utvikler trenger ikke å tenke på dem da Django tar hånd om alt relatert til de. 
 
 ![](https://i.imgur.com/CjwiN96.png)
+
+**Extend user**
+```python
+class Extend_user(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
+    role = models.CharField(max_length=250, choices=STATUS_CHOICES)
+
+    def __str__(self):
+        return self.user.username
+
+    class Meta:
+        verbose_name = 'Extend user'
+        verbose_name_plural = 'Extend users'
+```
+
+**Rigging**
+```python
+class Rigging(models.Model):
+    person = models.ManyToManyField(User)
+    #Tidspunkt for når person skal være med på å rigge
+    tidspunkt_for_konsert = models.CharField(max_length=100)
+    tidspunkt_etter_konsert = models.CharField(max_length=100)
+
+    def __str__(self):
+        return "rigging"
+
+    class Meta:
+        verbose_name = 'Rigging'
+        verbose_name_plural = 'Riggings'
+```
+
+**Behov**
+```python
+class Behov(models.Model):
+    type = models.CharField(max_length=250, choices=NEED_CHOICES)
+    behov = models.CharField(max_length=250)
+
+    def __str__(self):
+        return self.behov
+```
+
+**Artist**
+```python
+class Artist(models.Model):
+    navn = models.CharField(max_length=250, unique=True)
+    sjanger = models.CharField(max_length=250)
+    manager = models.ManyToManyField(Extend_user)
+    slug = models.SlugField(max_length=50, blank=True, unique=True)
+
+    def __str__(self):
+        return self.navn
+
+    def create_slug(self):
+        self.slug = self.navn.replace(' ','_')
+
+    def save(self, *args, **kwargs):
+        self.create_slug()
+        super().save()
+
+    class Meta:
+        verbose_name = 'Artist'
+        verbose_name_plural = 'Artister'
+```
+
+**Consert**
+```python
+artist = models.ForeignKey(Artist, related_name='concert')
+    behov = models.ManyToManyField(Behov, blank=True)
+    tidspunkt = models.DateField()
+    sceneNavn = models.CharField(max_length=250, choices=SCENER)
+    rigging = models.ManyToManyField(Rigging, blank=True)
+    tilskuertall = models.IntegerField(default=0, blank=True)
+    inntekter = models.IntegerField(default=0, blank=True)
+    nokkelInfo = models.TextField(blank=True)
+    kostnader = models.IntegerField(default=0, blank=True)
+    billettpris = models.IntegerField(editable=False, null=True)
+
+    def __str__(self):
+        return self.artist.navn
+
+    def consert_url(self):
+        return reverse('konsert', args=[self.tidspunkt.year, self.tidspunkt.strftime('%m'),
+                                        self.tidspunkt.strftime('%d'), self.id])
+
+    def band_detaljer_url(self):
+        return reverse('band_detaljer', args=[self.id])
+
+    class Meta:
+        verbose_name = 'consert'
+        verbose_name_plural = 'conserts'
+        unique_together = ('tidspunkt', 'sceneNavn')
+```
+
+**Tilbud**
+```python
+class Tilbud(models.Model):
+    artist = models.ForeignKey(Artist)
+    soknad = models.TextField()
+    pris = models.IntegerField()
+    tidspunkt = models.DateField()
+    scene_navn = models.CharField(max_length=250, choices=SCENER)
+    godkjent_av_bookingsjef = models.NullBooleanField(blank=True, null=True, default=None)
+    sendt_av_ansvarlig = models.NullBooleanField(blank=True, null=True, default=None)
+    godkjent_av_manager = models.NullBooleanField(blank=True, null=True, default=None)
+
+    def __str__(self):
+        return 'tilbud til ' + str(self.artist.navn)
+
+    class Meta:
+        verbose_name = 'tilbud'
+        verbose_name_plural = 'tilbud'
+```
+
+**Band**
+```python
+class Band_Info(models.Model):
+    band = models.CharField(max_length=250)
+    nokkelInfo = models.TextField()
+    stromtjeneste = models.TextField()
+    albumSalg = models.TextField()
+    norskeKonserter = models.TextField()
+
+    def __str__(self):
+        return self.band
+
+    class Meta:
+        verbose_name = 'Band Info'
+        verbose_name_plural = 'Band Information'
+```
+
