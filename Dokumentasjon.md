@@ -56,4 +56,4 @@ Databasen består av følgende tabeller. Mellomtabeller i mange til mange forhol
 
 Under ligger det et bilde av et ER diagram av databasen. Tabeller som ikke er nevnt over er laget av Django, og du som utvikler trenger ikke å tenke på dem da Django tar hånd om alt relatert til de. 
 
-![](https://imgur.com/CjwiN96)
+![](https://i.imgur.com/CjwiN96.png)
