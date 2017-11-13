@@ -126,6 +126,7 @@ class Artist(models.Model):
 ```
 
 **Consert**
+Consert lagrer info om en konsert. Mange av attributtene kan være blank som følge av at en instans av konsert skal kunne lages fra dataene fra en tilbud instans. De andre attributtene vil bli satt eller generert på et senere tidspunkt. `consert_url` og `band_detaljer` returnerer en url som kan brukes på siden, og fungerer ved å dynamisk konkatinere flere attributter sammen til en felles url. 
 ```python
 artist = models.ForeignKey(Artist, related_name='concert')
     behov = models.ManyToManyField(Behov, blank=True)
@@ -155,6 +156,7 @@ artist = models.ForeignKey(Artist, related_name='concert')
 ```
 
 **Tilbud**
+Et tilbud blir laget av bookingansvarlig, og skal være mulig å omgjøre til en konsert. Choices scener er de ulike scenene som et band kan spille på. Disse er Storsalen, Hallen og storhallen. `godkjent_av_bookingsjef`, `sendt_av_ansvarlig` og `godkjent_av_manager` er None by default, noe som `NullBooleanField` tillater. Disse vil bli satt etter hvert som de respektive personene velger om de vil godkjenne eller ikke, og fungerer dermed som et mailsystem.
 ```python
 class Tilbud(models.Model):
     artist = models.ForeignKey(Artist)
@@ -175,6 +177,7 @@ class Tilbud(models.Model):
 ```
 
 **Band**
+Band inneholder nøkkelinfo om et band. All info er lagret som tekst, da det skal være mulig å legge ved mer info, som for eksempel at albumsalg var "100.000 plater, men usikkerhet rundt dette".
 ```python
 class Band_Info(models.Model):
     band = models.CharField(max_length=250)
