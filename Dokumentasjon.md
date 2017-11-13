@@ -58,32 +58,34 @@ Settings filen i django lar deg gjøre mye. Her kan en blant annet sette krypter
 Admin filen i django brukes til å definere hva som skal vises i admin siden. Admin siden nås på 127.0.0.0.1:8000/admin og lar deg modifisere og vise informasjon om databasen gjennom et GUI. Det at denne følger med gjør at en ikke må kunne programmere for å vedlikeholde og oppdatere en side som er laget med django.
 
 **Generell info om Django Models**
-I Django models har en flere ulike datatyper, for eksempel vil `models.CharField(max_length=255)` være ekvivalent med SQls `VARCHAR(255)`. I django har du også flere attributter du kan endre for å forandre hvordan modellene blir presentert i admin siden. 
+I Django models har en flere ulike datatyper, for eksempel vil `models.CharField(max_length=255)` være ekvivalent med SQls `VARCHAR(255)`. I django har du også flere attributter du kan endre for å forandre hvordan modellene blir presentert i admin siden. Nedenfor kommer det generell informasjon om django models, for mer spesifikk dokumentasjon, sjekk ut informasjon om databasen seksjonen.
 
 ```python
 class Person(models.Model):
-        name = models.CharField(max_length=255)
-        age = models.IntegerField()
+    name = models.CharField(max_length=255)
+    age = models.IntegerField()
 ```
 Koden over vil lage en en tabell med feltene name og person som henholdsvis blir representert som en tekststreng av variabel lengde og et heltall. Det ekvivalente i SQL ville ha vært:
 ```SQL
-CREATE TABLE Person(
-name VARCHAR(255),
-age INT
+    CREATE TABLE Person(
+    name VARCHAR(255),
+    age INT
 );
 ```
 
 ```python
 def __str__(self):
-        return self.user.username
+    return self.user.username
 ```
 Denne koden vil eksempelvis bestemme hva en attributt av denne klassen vil hete i django admin siden.
 ```python
 class Meta:
-        verbose_name = 'Extend user'
-        verbose_name_plural = 'Extend users'
+    verbose_name = 'Extend user'
+    verbose_name_plural = 'Extend users'
 ```
 I metaklassen til en modell bestemmer du det som ikke er en del av attributtene til modellen. Her kan eksempelvis sortering bli bestemt. `verbose_name` og `verbose_name_plural` bestemmer entalls og flertallsformen modellen skal skrives på i admin siden
+
+
 
 ## Oversikt over databasen
 SqLite3 brukes som database. SqLite3 er en fullstendig SQL database. SqLite3 trenger ikke en egen server prosess. Den leser istedenfor til og fra binære filer direkte på disk. SqLite er cross plattform og samme fil fungerer både på 32 bits og 64 bits systemer. For å utføre spørringer mot databasen brukes Django ORM(Object Relational Mapper) som omgjør NoSQL spørringer til SQL. Dette gjør det lett å lage kompliserte spørringer, og du slipper å tenke på mellomtabeller i mange til mange forhold da django RM tar hånd om det for deg.
