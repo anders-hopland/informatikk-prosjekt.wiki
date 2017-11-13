@@ -184,6 +184,21 @@ Til slutt må vi redirecte til en ny side, i og med at brukeren nå har sendt in
 return redirect('tilbud_liste_manager')
 ```
 
+**Django urls**
+Django urls er styreenheten i Django, og ruter urls til funksjoner. For å gjøre dette brukes regex for å matche urls. Et enkelt eksempel på dette er:
+```python
+url(r'^dashboard/$',
+    dashboard,
+    name='dashboard'),
+```
+Her blir alt som begynner på dashboard og slutter på hva som helst etter `/` matchet på. Et mer avansert eksempel er:
+```python
+url(r'^legg_til_behov_manager/(?P<artist>\w+)/(?P<concert_id>\d+)/$',
+    legg_til_behov_manager,
+    name='legg_til_behov_manager'),
+```
+Her vil `/(?P<artist>\w+)/` matche en hvilken som helst streng med ord mellom to skråstreker. Dette resultatet vil bli lagret i variabelen `artist` og bli sendt med videre til `legg_til_behov_manager` viewet 
+
 ## Oversikt over databasen
 SqLite3 brukes som database. SqLite3 er en fullstendig SQL database. SqLite3 trenger ikke en egen server prosess. Den leser istedenfor til og fra binære filer direkte på disk. SqLite er cross plattform og samme fil fungerer både på 32 bits og 64 bits systemer. For å utføre spørringer mot databasen brukes Django ORM(Object Relational Mapper) som omgjør NoSQL spørringer til SQL. Dette gjør det lett å lage kompliserte spørringer, og du slipper å tenke på mellomtabeller i mange til mange forhold da django RM tar hånd om det for deg.
 Databasen består av følgende tabeller. Mellomtabeller i mange til mange forhold er ikke tatt med da de blir definert av django når databasen bygges. 
