@@ -87,6 +87,10 @@ I metaklassen til en modell bestemmer du det som ikke er en del av attributtene 
 
 **Django views**
 I Django views kan en velge om en vil skrive klassebaserte views eller funksjonsbaserte views. I dette prosjektet har det blitt brukt funksjonsbaserte views. I funksjonsbaserte views blir hvert view skrevet som en funksjon, uten mulighet for arv. Et funksjonsbasert view må alltid ta inn request som første parameter, men kan også ta inn flere parametre. 
+```python
+from django.http import HttpResponse
+import datetime
+
 def return_dato(request):
    dato = datetime.datetime.now
    html = '<html><head><title>Dato</title></head><body><p>Datoen er: 'dato'</p></body></html>'
