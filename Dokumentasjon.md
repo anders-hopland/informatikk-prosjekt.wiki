@@ -288,7 +288,8 @@ class Artist(models.Model):
 **Consert**
 Consert lagrer info om en konsert. Mange av attributtene kan være blank som følge av at en instans av konsert skal kunne lages fra dataene fra en tilbud instans. De andre attributtene vil bli satt eller generert på et senere tidspunkt. `consert_url` og `band_detaljer` returnerer en url som kan brukes på siden, og fungerer ved å dynamisk konkatinere flere attributter sammen til en felles url. 
 ```python
-artist = models.ForeignKey(Artist, related_name='concert')
+class Concert(models.Model):
+    artist = models.ForeignKey(Artist, related_name='concert')
     behov = models.ManyToManyField(Behov, blank=True)
     tidspunkt = models.DateField()
     sceneNavn = models.CharField(max_length=250, choices=SCENER)
